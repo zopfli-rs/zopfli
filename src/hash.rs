@@ -21,7 +21,6 @@ pub struct SmallerHashThing {
     hashval: Option<u16>, /* Index to hash value at this index. */
 }
 
-#[derive(Clone)]
 pub struct HashThing {
     head: [i16; 65536], /* Hash value to index of its most recent occurrence. */
     prev_and_hashval: [SmallerHashThing; ZOPFLI_WINDOW_SIZE],
@@ -49,7 +48,6 @@ impl HashThing {
     }
 }
 
-#[derive(Clone)]
 pub struct ZopfliHash {
     hash1: HashThing,
     hash2: HashThing,
